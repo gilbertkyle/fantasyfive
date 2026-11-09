@@ -23,6 +23,11 @@ import { CURRENT_SEASON, SEASON_LENGTH_IN_WEEKS } from "~/settings";
 type FilteredUser = ReturnType<typeof filterUserForClient>;
 type League = Awaited<ReturnType<typeof fetchLeagueWeek>>;
 
+export const fetchUserId = createServerFn({ method: "GET" }).handler(async () => {
+  const { userId } = await auth();
+  return userId;
+});
+
 export const fetchLeagues = createServerFn({ method: "GET" }).handler(async () => {
   const { userId } = await auth();
   if (!userId) return [];

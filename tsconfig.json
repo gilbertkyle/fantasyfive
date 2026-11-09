@@ -21,8 +21,7 @@
     "incremental": true,
     /* Path Aliases */
     "paths": {
-      "~/*": ["./src/*"],
-      "react": ["./node_modules/@types/react"]
+      "~/*": ["./src/*"]
     }
   },
   "include": [
