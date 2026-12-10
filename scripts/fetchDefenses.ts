@@ -76,6 +76,7 @@ await (async () => {
     week,
     season,
   }));
+  console.log("formatted data: ", formattedData);
 
   // now to format data for db
   const parsedData = defensesSchema.safeParse(formattedData);
