@@ -9,6 +9,7 @@ on:
 jobs:
   fetch-defenses:
     runs-on: ubuntu-latest
+    environment: Production
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -22,4 +23,3 @@ jobs:
       - run: npx tsx scripts/fetchDefenses.ts
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          FETCH_PLAYERS_URL: ${{ secrets.FETCH_PLAYERS_URL }}
